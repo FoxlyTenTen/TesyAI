@@ -1,0 +1,35 @@
+{
+  "name": "tesyaiproject",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --names \"UI,Orch,RE,Plan,Verify,Exec,Report\" --prefix-colors \"cyan,magenta,yellow,green,blue,red,white\" \"npm run dev:ui\" \"npm run dev:orchestrator\" \"npm run dev:re_analysis\" \"npm run dev:planning\" \"npm run dev:verify\" \"npm run dev:execute\" \"npm run dev:report\"",
+    "dev:ui": "next dev",
+    "dev:orchestrator": "agents\\venv\\Scripts\\python agents/orchestrator.py",
+    "dev:re_analysis": "agents\\venv\\Scripts\\python agents/re_analysis.py",
+    "dev:planning": "agents\\venv\\Scripts\\python agents/test_planning.py",
+    "dev:verify": "agents\\venv\\Scripts\\python agents/verification.py",
+    "dev:execute": "agents\\venv\\Scripts\\python agents/browser_execution.py",
+    "dev:report": "agents\\venv\\Scripts\\python agents/reporting.py",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "lucide-react": "^0.577.0",
+    "next": "16.1.6",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^9.2.1",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
